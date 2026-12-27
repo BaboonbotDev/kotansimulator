@@ -1,0 +1,17 @@
+const {make}=require('./harness');const g=make(process.argv[2],{lang:process.argv[3]||'th'});
+const $=id=>g.doc.getElementById(id);const click=id=>$(id).click();
+g.step(16);click('btnStart');
+console.log('pro0 credit',JSON.stringify($('proCredit').textContent),'text len',$('proText').textContent.length);
+for(let i=0;i<10;i++)g.step(100);
+console.log('typed',$('proText').textContent.length);
+click('btnPro');click('btnPro');console.log('pro1 credit',$('proCredit').textContent,'| btn',$('btnPro').textContent);
+click('btnProSkip');console.log('pro shown',$('mPro').classList.contains('show'),'radio',$('mChoice').className);
+console.log('radio name',$('radioName').textContent,$('radioCh').textContent);
+$('chBtns').querySelector('button')?.click();
+for(let i=0;i<200;i++)g.step(50);
+g.ev('spawnInspector()');for(let i=0;i<5;i++)g.step(50);console.log('alertT',g.ev('CINE.alertT.toFixed(2)'),'lb',g.ev('CINE.lb.toFixed(1)'),'cap',g.ev('JSON.stringify(CINE.cap&&CINE.cap.a)'));
+g.ev('S.time=21*60;S.rain=true');for(let i=0;i<5;i++)g.step(50);
+g.ev('endDay()');console.log('grade',$('sumGrade').textContent,$('sumGrade').className,'| head',$('sumHead').textContent.replace(/\s+/g,' '));
+console.log('cattip',$('catTip').textContent.slice(0,40));
+g.ev('homeEnding()');for(let i=0;i<3;i++)g.step(50);console.log('credits',!!g.doc.querySelector('#endBody .credits'),g.doc.querySelector('.crRoll').textContent.slice(0,120));
+console.log('errors',g.errors.length,g.errors.slice(0,3));process.exit(0);

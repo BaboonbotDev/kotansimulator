@@ -1,0 +1,13 @@
+const {make}=require('./harness');
+const g=make(process.argv[2]);const $=id=>g.doc.getElementById(id);
+const click=id=>{const el=$(id);el.dispatchEvent(new g.w.Event('pointerdown',{bubbles:true}));el.click();};
+g.step(16);click('btnStart');for(let i=0;i<14;i++)click('btnPro');$('chBtns').querySelector('button')?.click();
+g.ev("S.day=30;S.ateToday=true;S.regs={may:6,korn:5,nursePloy:7,auntJan:9};endDay()");
+console.log('community btn',!!$('btnCommunity'));$('btnCommunity').click();
+console.log('end',$('endTitle').textContent,'|',$('endBody').textContent.slice(0,120));
+click('btnEndHome');
+g.ev("S.ms=4;S.money=25100;buyMile()");console.log('home end',$('endTitle').textContent);click('btnEndHome');
+g.ev("endGame('creep',false,'x','y')");click('btnEndHome');
+g.ev("buildEndings()");console.log($('endingProgress').textContent);
+click('btnStart');console.log('NG+',g.ev('S.ng'),g.ev('S.money'),g.ev('S.up.box'));
+console.log('ach',g.ev('achCount()'),'errors',g.errors.length,g.errors.slice(0,2));process.exit(0);

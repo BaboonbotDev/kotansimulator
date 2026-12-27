@@ -1,0 +1,239 @@
+<div id="app">
+
+  <div id="sceneWrap">
+    <canvas id="cv" width="360" height="381"></canvas>
+    <div id="weatherFx"></div>
+    <div id="hud">
+      <div id="hudWhen"><span id="hudDay">1</span><span id="hudClock">06:00</span></div>
+      <div id="hudMoney">฿35</div>
+      <button class="hudBtn" id="btnSpeed" aria-label="speed">1×</button>
+      <button class="hudBtn" id="btnMenu" aria-label="menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    </div>
+    <div class="chips" id="chipsL"></div>
+    <div class="chips" id="chipsR"></div>
+    <div id="toast"></div>
+  </div>
+
+  <div id="dock">
+  <div id="goalRow">
+    <div id="goalIcon">🪪</div>
+    <div id="goalText">
+      <div id="goalLbl"><span class="goalKick" data-th="ก้าวต่อไป" data-en="NEXT STEP"></span><span id="goalName"></span><span id="vGoal"></span></div>
+      <div id="goalOuter"><i id="bGoal"></i></div>
+    </div>
+    <button id="goalBuy" data-th="ซื้อเลย" data-en="Get it"></button>
+  </div>
+
+  <div id="vitals">
+    <div class="g" id="gHunger"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 4l3 6M15 3l-2 7"/></svg><div class="gx"><div class="lbl"><span data-th="อิ่ม" data-en="FOOD"></span><span id="vHunger"></span></div><div class="bar"><i id="bHunger"></i></div></div></div>
+    <div class="g" id="gSleep"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 13h6l-1 9 8-12h-6z"/></svg><div class="gx"><div class="lbl"><span data-th="แรง" data-en="ENERGY"></span><span id="vSleep"></span></div><div class="bar"><i id="bSleep"></i></div></div></div>
+    <div class="g" id="gHeart"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><div class="gx"><div class="lbl"><span data-th="ใจ" data-en="SPIRIT"></span><span id="vHeart"></span></div><div class="bar"><i id="bHeart"></i></div></div></div>
+  </div>
+
+  <div id="actions">
+    <button id="btnWai"><i id="waiCdFill"></i><span id="waiMain" data-th="ไหว้" data-en="BEG"></span><span id="waiSub"></span></button>
+    <div id="menuRow">
+      <button class="mbtn" id="btnFood"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 4l3 6M15 3l-2 7"/></svg><span data-th="กิน" data-en="Eat"></span></button>
+      <button class="mbtn" id="btnMap"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg><span data-th="ย้ายที่" data-en="Move"></span></button>
+      <button class="mbtn" id="btnMore"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-th="อื่น ๆ" data-en="More"></span></button>
+      <button class="mbtn" id="btnSleep"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg><span data-th="นอน" data-en="Sleep"></span></button>
+    </div>
+  </div>
+  </div>
+
+  <!-- ===== Title ===== -->
+  <div class="modal show" id="mTitle">
+    <div id="titleScreen">
+      <div id="titleArtWrap"><canvas id="titleArt" width="360" height="231"></canvas><div id="titleFade"></div></div>
+      <div id="titleTrophy" data-th="🏆 ขอทานในตำนาน" data-en="🏆 LEGENDARY BEGGAR"></div>
+      <div id="titleMain">
+        <div class="tStudio" data-th="สตูดิโอกล่องกระดาษ เสนอ" data-en="A CARDBOARD BOX PRODUCTION"></div>
+        <div class="tKicker" data-th="แฟ้มบันทึก · กรุงเทพมหานคร" data-en="CASE FILE · BANGKOK"></div>
+        <h1 class="tName" data-allow-html="true" data-th="ขอทาน<span>Simulator</span>" data-en="Beggar<span>Simulator</span>"></h1>
+        <p class="tPitch" data-th="อดีตเสี่ยหมู · แมวส้มหนึ่งตัว · เงิน 35 บาท<br>รอคนผ่านมาพร้อมกัน แล้วไหว้ทีเดียวให้ได้ใจทั้งกลุ่ม" data-en="Ex-boss Moo · one orange cat · ฿35<br>Wait for people to pass together, then beg once and win the whole group" data-allow-html="true"></p>
+        <div class="tFiction" data-th="เกมนี้เป็นเรื่องแต่งเพื่อความบันเทิงและเสียดสีสังคม · ตัวละคร สถานที่ องค์กร และเหตุการณ์ทั้งหมดเป็นเรื่องสมมติ ไม่เกี่ยวข้องกับบุคคล สถานที่ หรือเหตุการณ์ที่มีอยู่จริง" data-en="A work of satirical fiction · all characters, places, organizations and events are fictitious; any resemblance to real persons, places or events is coincidental"></div>
+      </div>
+      <div id="titleActions">
+        <button class="bigbtn" id="btnStart" data-th="เริ่มต้นเอาชีวิตรอด" data-en="Begin Survival"></button>
+        <button class="ghostbtn" id="btnContinue" style="display:none"></button>
+        <div id="titleRow">
+          <button class="tlink" id="btnAch" data-th="ความสำเร็จ" data-en="Achievements"></button>
+          <button class="tlink" id="btnEndings" data-th="ตอนจบ" data-en="Endings"></button>
+          <button class="tlink" id="btnLang"></button>
+        </div>
+        <p class="tFoot" data-th="v14.4 · TH/EN · แตะหน้าจอเพื่อเปิดเสียง" data-en="v14.4 · TH/EN · tap the screen for sound"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Prologue ===== -->
+  <div class="modal" id="mPro">
+    <div id="proStage">
+      <canvas id="proArt" width="360" height="220"></canvas>
+      <div id="proCredit"></div>
+      <p id="proText"></p>
+      <div id="proBtns">
+        <button class="ghostbtn" id="btnProSkip" data-th="ข้าม ▶▶" data-en="Skip ▶▶"></button>
+        <button class="bigbtn" id="btnPro" data-th="ต่อไป ▶" data-en="Next ▶"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Menu (everything that used to crowd the top bar) ===== -->
+  <div class="modal sheet" id="mMenu">
+    <div class="panel">
+      <div class="sheetHead"><div class="sh"><div class="kick" data-th="หยุดพัก" data-en="PAUSED"></div><h2 data-th="เมนู" data-en="Menu"></h2></div><button class="sheetX" data-close="mMenu" aria-label="close"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="sheetGrid">
+        <button class="sheetBtn" id="mnLife"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v18M12 3l6 4-6 4"/><path d="M5 21h14"/></svg></span><span data-th="เส้นทางชีวิต" data-en="Life path"></span></button>
+        <button class="sheetBtn" id="mnSound"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg><b id="mnSoundIc"></b></span><span data-th="เสียง" data-en="Sound"></span></button>
+        <button class="sheetBtn" id="mnSettings"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></span><span data-th="ตั้งค่า" data-en="Settings"></span></button>
+        <button class="sheetBtn" id="mnAch"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M7 4h10v4a5 5 0 01-10 0z"/><path d="M7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M12 13v4M8 21h8M9 17h6"/></svg></span><span data-th="ความสำเร็จ" data-en="Achievements"></span></button>
+        <button class="sheetBtn" id="mnLang"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span data-th="English" data-en="ภาษาไทย"></span></button>
+        <button class="sheetBtn" id="mnHome"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg></span><span data-th="กลับหน้าหลัก" data-en="Title screen"></span></button>
+      </div>
+      <button class="ghostbtn" data-close="mMenu" data-th="กลับไปเล่น" data-en="Back to the street"></button>
+    </div>
+  </div>
+
+  <!-- ===== Life path (milestones) ===== -->
+  <div class="modal sheet" id="mLife">
+    <div class="panel">
+      <div class="sheetHead"><div class="sh"><div class="kick" data-th="เป้าหมาย" data-en="GOALS"></div><h2 data-th="เส้นทางกลับมาเป็นคน" data-en="The way back"></h2></div><button class="sheetX" data-close="mLife" aria-label="close"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <p class="small center" data-th="ทีละก้าวเล็ก ๆ ที่จับต้องได้ · ซื้อแล้วได้ผลจริงทันที" data-en="One small, real step at a time · each one changes your days right away"></p>
+      <div id="lifeList"></div>
+      <button class="ghostbtn" data-close="mLife" data-th="ปิด" data-en="Close"></button>
+    </div>
+  </div>
+
+  <!-- ===== More (shower, bottles, gear) ===== -->
+  <div class="modal sheet" id="mMore">
+    <div class="panel">
+      <div class="sheetHead"><div class="sh"><div class="kick" data-th="ร้านและบริการ" data-en="SERVICES"></div><h2 data-th="อื่น ๆ" data-en="More"></h2></div><button class="sheetX" data-close="mMore" aria-label="close"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="sheetGrid">
+        <button class="sheetBtn" id="btnBath"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M5 20V8a4 4 0 014-4h1a4 4 0 014 4"/><path d="M10 10h8"/><path d="M12 14v1M15 14v2M18 14v1M13 18v1M16 18v2"/></svg></span><span data-th="อาบน้ำ" data-en="Shower"></span><small data-th="฿10 · 30 นาที" data-en="฿10 · 30 min"></small></button>
+        <button class="sheetBtn" id="btnBottle"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M10 3h4v3l2 3v12H8V9l2-3z"/><path d="M8 13h8"/></svg></span><span data-th="เก็บขวดขาย" data-en="Collect bottles"></span><small data-th="1 ชม. · ได้เงินนิดหน่อย" data-en="1 hr · a little cash"></small></button>
+      </div>
+      <div class="secHead" data-th="ร้านของมือสองลุงหนวด" data-en="Uncle's second-hand shop"></div>
+      <div id="shopList"></div>
+      <button class="ghostbtn" data-close="mMore" data-th="ปิด" data-en="Close"></button>
+    </div>
+  </div>
+
+  <!-- ===== Map ===== -->
+  <div class="modal sheet" id="mMap">
+    <div class="panel">
+      <div class="sheetHead"><div class="sh"><div class="kick" data-th="ย้ายที่" data-en="TRAVEL"></div><h2 data-th="แผนที่กรุงเทพ" data-en="Bangkok map"></h2></div><button class="sheetX" data-close="mMap" aria-label="close"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div id="mapList"></div>
+      <button class="ghostbtn" data-close="mMap" data-th="ปิด" data-en="Close"></button>
+    </div>
+  </div>
+
+  <!-- ===== Food ===== -->
+  <div class="modal sheet" id="mFood">
+    <div class="panel">
+      <div class="sheetHead"><div class="sh"><div class="kick" data-th="หาของกิน" data-en="EAT"></div><h2 data-th="รถเข็นข้างทาง" data-en="Street food cart"></h2></div><button class="sheetX" data-close="mFood" aria-label="close"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div id="foodList"></div>
+      <button class="ghostbtn" data-close="mFood" data-th="ปิด" data-en="Close"></button>
+    </div>
+  </div>
+
+  <!-- ===== Chase ===== -->
+  <div class="modal" id="mChase">
+    <div class="panel center">
+      <h2 style="color:#ff8a7a" data-th="🚨 เทศกิจมาแล้ว!!" data-en="🚨 Officers are here!!"></h2>
+      <p data-th="แตะรัว ๆ เพื่อคว้าของแล้ววิ่งหนี!" data-en="Tap rapidly to grab your stuff and run!"></p>
+      <button id="chaseBtn" data-th="🏃 วิ่งงง!!" data-en="🏃 RUN!!"></button>
+      <div id="chaseBar"><i></i></div>
+      <div id="chaseTime"></div>
+    </div>
+  </div>
+
+  <!-- ===== Day summary ===== -->
+  <div class="modal" id="mSum">
+    <div class="panel">
+      <div id="sumHead">
+        <div><div class="dbKick" data-th="รายงานภารกิจ" data-en="MISSION DEBRIEF"></div><h2><span data-th="วันที่ " data-en="DAY "></span><span id="sumDay"></span></h2></div>
+        <div id="sumGradeBox"><div id="sumGrade" class="eta">—</div><div class="dbKick" data-th="วันถึงก้าวต่อไป" data-en="DAYS TO NEXT STEP"></div></div>
+      </div>
+      <div id="sumBody"></div>
+      <div class="catline radioLine"><span class="rIc">📻</span><span id="catTip"></span></div>
+      <div id="sumRoutes"></div>
+      <button class="bigbtn" id="btnNextDay" data-th="☀️ ตื่นรับวันใหม่" data-en="☀️ Wake to a new day"></button>
+    </div>
+  </div>
+
+  <div class="modal" id="mMsg">
+    <div class="panel center">
+      <h2 id="msgTitle"></h2>
+      <p id="msgBody" style="margin-top:4px"></p>
+      <button class="bigbtn" id="btnMsgOk" data-th="ตกลง" data-en="OK"></button>
+    </div>
+  </div>
+
+  <div class="modal" id="mChoice">
+    <div class="panel center">
+      <div id="radioHead">
+        <canvas id="radioCat" width="96" height="96"></canvas>
+        <div id="radioMid"><div id="radioCh" data-th="● ช่อง 7 · กำลังรับสัญญาณ" data-en="● CH 7 · RECEIVING"></div><canvas id="radioWave" width="124" height="40"></canvas><div id="radioName" data-th="เจ้าสตางค์" data-en="SATANG"></div></div>
+        <canvas id="radioMe" width="96" height="96"></canvas>
+      </div>
+      <h2 id="chTitle"></h2>
+      <p id="chBody" style="margin-top:4px"></p>
+      <div id="chBtns"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="mEnd">
+    <div class="panel center">
+      <canvas id="endArt" width="360" height="220"></canvas>
+      <h2 id="endTitle" style="font-size:22px"></h2>
+      <p id="endBody" style="line-height:1.6;margin-top:6px"></p>
+      <button class="ghostbtn" id="btnEndCopy" data-th="คัดลอกผลการเล่นให้คนทำเกม" data-en="Copy a play summary for the game maker"></button>
+      <button class="bigbtn" id="btnEndHome" data-th="🏠 กลับหน้าหลัก" data-en="🏠 Back to title"></button>
+    </div>
+  </div>
+
+  <div class="modal sheet" id="mAch">
+    <div class="panel">
+      <div class="sheetHead"><div class="sh"><div class="kick" data-th="บันทึก" data-en="RECORD"></div><h2><span data-th="ความสำเร็จ" data-en="Achievements"></span> <span id="achCount"></span></h2></div><button class="sheetX" data-close="mAch" aria-label="close"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div id="lifeStats"></div>
+      <div id="achList"></div>
+      <button class="ghostbtn" data-close="mAch" data-th="ปิด" data-en="Close"></button>
+    </div>
+  </div>
+
+  <div class="modal sheet" id="mEndings">
+    <div class="panel">
+      <div class="sheetHead"><div class="sh"><div class="kick" data-th="คลังตอนจบ" data-en="ARCHIVE"></div><h2 data-th="สมุดสะสมตอนจบ" data-en="Ending gallery"></h2></div><button class="sheetX" data-close="mEndings" aria-label="close"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div id="endingProgress"></div>
+      <div id="endingList"></div>
+      <button class="ghostbtn" data-close="mEndings" data-th="ปิด" data-en="Close"></button>
+    </div>
+  </div>
+
+  <div class="modal sheet" id="mSettings">
+    <div class="panel">
+      <div class="sheetHead"><div class="sh"><div class="kick" data-th="ระบบ" data-en="SYSTEM"></div><h2 data-th="ตั้งค่า" data-en="Settings"></h2></div><button class="sheetX" data-close="mSettings" aria-label="close"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="settingRow"><label data-th="เพลง" data-en="Music"></label><input id="setMusic" type="range" min="0" max="100" step="5"></div>
+      <div class="settingRow"><label data-th="เสียงเอฟเฟกต์" data-en="Sound effects"></label><input id="setSfx" type="range" min="0" max="100" step="5"></div>
+      <div class="settingRow"><label data-th="การสั่น" data-en="Vibration"></label><input id="setVibrate" type="checkbox"></div>
+      <p class="settingHint" data-th="ตั้งค่านี้บันทึกในเครื่องนี้" data-en="These settings are stored on this device."></p>
+      <button class="ghostbtn" id="btnReplayPro" data-th="ดูฉากเปิดเรื่องอีกครั้ง" data-en="Watch the opening again"></button>
+      <button class="ghostbtn" id="btnCopyPlay" data-th="คัดลอกผลการเล่นให้คนทำเกม" data-en="Copy a play summary for the game maker"></button>
+      <button class="bigbtn" id="btnExportSave" data-th="ส่งออกเซฟเป็นรหัส" data-en="Export save as a code"></button>
+      <button class="ghostbtn" id="btnImportSave" data-th="นำเข้าเซฟ" data-en="Import save"></button>
+      <input id="fileImport" type="file" accept="application/json,.json,.txt">
+      <button class="ghostbtn" data-close="mSettings" data-th="ปิด" data-en="Close"></button>
+    </div>
+  </div>
+
+  <div class="modal" id="mError">
+    <div class="panel center">
+      <h2 data-th="⚠️ เกมพบข้อผิดพลาด" data-en="⚠️ Game error"></h2>
+      <p id="errorMessage"></p>
+      <pre id="errorDetails"></pre>
+      <button class="bigbtn" id="btnErrorClose" data-th="กลับไปหน้าหลัก" data-en="Back to title"></button>
+    </div>
+  </div>
+
+</div>
